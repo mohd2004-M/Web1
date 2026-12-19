@@ -1,0 +1,504 @@
+/* ===================================================
+   ملف style.css
+   تصميم صفحة حجز مواعيد مناقشة المشاريع النهائية
+   استخدمت فيه: Flexbox و Grid و media queries
+   =================================================== */
+
+/* ----- إعدادات عامة ----- */
+* {
+  box-sizing: border-box;      /* عشان العرض يشمل الـ padding والـ border */
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background-color: #f3f6f8;
+  color: #1c2b36;
+  line-height: 1.6;
+}
+
+/* الحاوية الي بتخلي المحتوى بالنص وما بتخليه يتمدد كثير */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* بخلي أي عنصر عليه خاصية hidden يختفي فعلاً */
+[hidden] {
+  display: none !important;
+}
+
+/* ----- الترويسة ----- */
+.site-header {
+  background-color: #163a52;
+  border-bottom: 4px solid #0e7c86;
+  color: #ffffff;
+  padding: 18px 0;
+}
+
+.header-inner {
+  display: flex;               /* Flexbox: الشعار والعنوان جنب بعض */
+  align-items: center;
+  gap: 14px;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.5em;
+}
+
+.site-header p {
+  margin: 2px 0 0;
+  font-size: 0.85em;
+}
+
+/* الشعار: مربع فيه 4 مربعات صغيرة */
+.logo {
+  width: 46px;
+  height: 46px;
+  border: 2px solid #0e7c86;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 9px;
+}
+
+.logo span {
+  background-color: #ffffff;
+  border-radius: 2px;
+}
+
+/* ----- شريط المراحل ----- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.step {
+  background-color: #ffffff;
+  border: 1px solid #d5dde2;
+  border-radius: 10px;
+  padding: 10px 6px;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: bold;
+  color: #5a6770;
+  cursor: pointer;
+}
+
+.step:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.step-num {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  border-radius: 50%;
+  background-color: #e8ecef;
+  text-align: center;
+  font-size: 0.8em;
+}
+
+/* المرحلة الحالية */
+.step.active {
+  background-color: #e4f4f4;
+  border-color: #0e7c86;
+  color: #163a52;
+}
+
+.step.active .step-num {
+  background-color: #0e7c86;
+  color: #ffffff;
+}
+
+/* المراحل الي خلصت */
+.step.done {
+  color: #0a626a;
+}
+
+.step.done .step-num {
+  background-color: #0a626a;
+  color: #ffffff;
+}
+
+/* ----- اللوحات (كل مرحلة) ----- */
+.panel {
+  background-color: #ffffff;
+  border: 1px solid #d5dde2;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.panel h2 {
+  margin: 0;
+  color: #163a52;
+}
+
+.sub {
+  margin: 4px 0 0;
+  color: #5a6770;
+  font-size: 0.9em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #d5dde2;
+  margin: 14px 0 18px;
+}
+
+/* ----- البطاقات (المساقات والمحاضرين والأيام) ----- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid #d5dde2;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card h3 {
+  margin: 4px 0;
+  color: #163a52;
+}
+
+.card .note {
+  margin: 0;
+  color: #5a6770;
+  font-size: 0.85em;
+}
+
+.badge {
+  align-self: flex-start;
+  background-color: #e4f4f4;
+  color: #0a626a;
+  font-size: 0.75em;
+  font-weight: bold;
+  padding: 2px 10px;
+  border-radius: 6px;
+}
+
+.day-card {
+  text-align: center;
+}
+
+.day-card .badge {
+  align-self: center;
+}
+
+.day-card .note {
+  color: #0a626a;
+  font-weight: bold;
+}
+
+/* ----- الأزرار ----- */
+.btn-primary {
+  margin-top: auto;
+  background-color: #0e7c86;
+  color: #ffffff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #0a626a;
+}
+
+.link-btn {
+  margin-top: 16px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #0a626a;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ----- مرحلة الموعد: الفترات + النموذج ----- */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.slots-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.slots-head h3 {
+  margin: 0 0 10px;
+  color: #163a52;
+}
+
+.muted {
+  color: #5a6770;
+  font-size: 0.85em;
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* شكل الفترة الواحدة */
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 4px;
+  border-radius: 6px;
+  border: 1px solid;
+  font-family: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+.slot-time {
+  font-weight: bold;
+}
+
+.slot-state {
+  font-size: 0.75em;
+}
+
+/* الفترة المتاحة: أخضر */
+.slot.available {
+  background-color: #e6f6ef;
+  border-color: #8fd3b4;
+  color: #0b5d3b;
+}
+
+.slot.available:hover {
+  background-color: #cfeee0;
+}
+
+/* الفترة المحجوزة: أحمر */
+.slot.booked {
+  background-color: #fde8ea;
+  border-color: #f0a3ab;
+  color: #a0182a;
+  cursor: not-allowed;
+}
+
+/* الفترة الي اخترتها: أزرق مخضر غامق */
+.slot.selected {
+  background-color: #0e7c86;
+  border-color: #0a626a;
+  color: #ffffff;
+}
+
+/* شريط الاستراحة: رمادي وياخد عرض الصف كله */
+.break-bar {
+  grid-column: 1 / -1;
+  background-color: #e8ecef;
+  color: #5a6770;
+  text-align: center;
+  padding: 8px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.85em;
+}
+
+/* دليل الألوان تحت الفترات */
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  gap: 16px;
+  font-size: 0.8em;
+  color: #5a6770;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.dot.available {
+  background-color: #e6f6ef;
+  border-color: #8fd3b4;
+}
+
+.dot.booked {
+  background-color: #fde8ea;
+  border-color: #f0a3ab;
+}
+
+.dot.break {
+  background-color: #e8ecef;
+  border-color: #d5dde2;
+}
+
+/* ----- نموذج بيانات الطالب ----- */
+.form-area {
+  border: 1px solid #d5dde2;
+  border-radius: 10px;
+  padding: 16px;
+  background-color: #fafcfd;
+}
+
+.placeholder {
+  text-align: center;
+  padding: 30px 10px;
+  color: #5a6770;
+}
+
+.placeholder h3 {
+  margin: 6px 0;
+  color: #163a52;
+}
+
+.clock-icon {
+  font-size: 2.4em;
+  color: #0e7c86;
+}
+
+.form-area h3 {
+  margin-top: 0;
+  color: #163a52;
+}
+
+.selected-slot {
+  display: flex;
+  justify-content: space-between;
+  background-color: #e4f4f4;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 0.9em;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85em;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.field input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #d5dde2;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1em;
+  background-color: #ffffff;
+}
+
+.field input:focus {
+  outline: 2px solid #0e7c86;
+}
+
+/* الحقل الي فيه خطأ */
+.field input.invalid {
+  border-color: #a0182a;
+  background-color: #fff7f8;
+}
+
+/* رسالة الخطأ الي تحت الحقل */
+.error {
+  display: block;
+  min-height: 1.1em;
+  color: #a0182a;
+  font-size: 0.78em;
+  margin-top: 3px;
+}
+
+.form-area .btn-primary {
+  width: 100%;
+}
+
+/* ----- رسائل النجاح والخطأ ----- */
+.message {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-weight: bold;
+  border: 1px solid;
+}
+
+.message.success {
+  background-color: #e6f6ef;
+  border-color: #8fd3b4;
+  color: #0b5d3b;
+}
+
+.message.error {
+  background-color: #fde8ea;
+  border-color: #f0a3ab;
+  color: #a0182a;
+}
+
+/* ----- التذييل ----- */
+.site-footer {
+  text-align: center;
+  color: #5a6770;
+  font-size: 0.8em;
+  padding: 10px 16px 30px;
+}
+
+/* ===================================================
+   التجاوب مع الشاشات الصغيرة (Responsive)
+   =================================================== */
+
+/* الأجهزة اللوحية: النموذج بينزل تحت الفترات */
+@media (max-width: 820px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* الجوال: عمودين بس للمراحل والفترات */
+@media (max-width: 560px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .slots-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-header h1 {
+    font-size: 1.2em;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}

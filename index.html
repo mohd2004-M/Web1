@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نظام حجز مواعيد مناقشة المشاريع النهائية مع محاضري المساق">
+  <title>مناقشة المشاريع النهائية | حجز موعد</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ترويسة الصفحة -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div>
+        <h1>مناقشة المشاريع النهائية</h1>
+        <p>احجز موعد مناقشة مشروعك مع محاضر المساق.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- شريط المراحل: أزرار بتوضح المرحلة الحالية وبترجعني للمراحل السابقة -->
+    <nav class="steps">
+      <button type="button" class="step active" id="stepBtn1" data-step="1">
+        <span class="step-num">1</span> المساق
+      </button>
+      <button type="button" class="step" id="stepBtn2" data-step="2" disabled>
+        <span class="step-num">2</span> المحاضر
+      </button>
+      <button type="button" class="step" id="stepBtn3" data-step="3" disabled>
+        <span class="step-num">3</span> اليوم
+      </button>
+      <button type="button" class="step" id="stepBtn4" data-step="4" disabled>
+        <span class="step-num">4</span> الموعد
+      </button>
+    </nav>
+
+    <!-- مكان رسائل النجاح والخطأ (بتتعبى من JavaScript) -->
+    <div id="globalMessage" class="message" hidden></div>
+
+    <!-- المرحلة 1: اختيار المساق -->
+    <section class="panel" id="step1">
+      <h2>اختر المساق</h2>
+      <p class="sub">المساقات المتاحة لمناقشة المشاريع النهائية.</p>
+      <hr>
+      <div class="cards" id="coursesList"></div>
+    </section>
+
+    <!-- المرحلة 2: اختيار المحاضر -->
+    <section class="panel" id="step2" hidden>
+      <h2>اختر المحاضر</h2>
+      <p class="sub" id="step2Sub"></p>
+      <hr>
+      <div class="cards" id="lecturersList"></div>
+      <button type="button" class="link-btn" data-back="1">العودة إلى المساقات</button>
+    </section>
+
+    <!-- المرحلة 3: اختيار اليوم -->
+    <section class="panel" id="step3" hidden>
+      <h2>اختر يوم المناقشة</h2>
+      <p class="sub" id="step3Sub"></p>
+      <hr>
+      <div class="cards" id="daysList"></div>
+      <button type="button" class="link-btn" data-back="2">العودة إلى المحاضرين</button>
+    </section>
+
+    <!-- المرحلة 4: اختيار الفترة وتعبئة النموذج -->
+    <section class="panel" id="step4" hidden>
+      <h2>اختر موعد المناقشة</h2>
+      <p class="sub" id="step4Sub"></p>
+      <hr>
+
+      <div class="booking-layout">
+
+        <!-- الفترات الزمنية -->
+        <div class="slots-area">
+          <div class="slots-head">
+            <h3>الفترات الزمنية</h3>
+            <span class="muted">20 دقيقة لكل فترة</span>
+          </div>
+
+          <div class="slots-grid" id="slotsGrid"></div>
+
+          <!-- دليل الألوان -->
+          <ul class="legend">
+            <li><span class="dot available"></span> متاح</li>
+            <li><span class="dot booked"></span> محجوز</li>
+            <li><span class="dot break"></span> استراحة</li>
+          </ul>
+
+          <button type="button" class="link-btn" data-back="3">العودة إلى الأيام</button>
+        </div>
+
+        <!-- نموذج بيانات الطالب -->
+        <aside class="form-area">
+
+          <!-- بتظهر قبل ما أختار فترة -->
+          <div class="placeholder" id="formPlaceholder">
+            <div class="clock-icon">&#9719;</div>
+            <h3>اختر فترة متاحة</h3>
+            <p>سيظهر نموذج تسجيل بيانات الطالب هنا.</p>
+          </div>
+
+          <!--
+            novalidate: بمنع رسائل المتصفح الجاهزة عشان أعرض رسائل الخطأ
+            الخاصة فيّ بجانب كل حقل من JavaScript.
+            ومع هيك خليت خصائص required و minlength و maxlength و pattern
+            و type="email" في الحقول حسب المطلوب في المشروع.
+          -->
+          <form id="bookingForm" novalidate hidden>
+            <h3>بيانات الطالب</h3>
+
+            <div class="selected-slot">
+              <span>الموعد المختار</span>
+              <strong id="selectedSlotText"></strong>
+            </div>
+
+            <div class="field">
+              <label for="fullName">الاسم الكامل (إلزامي)</label>
+              <input type="text" id="fullName" name="fullName"
+                     required minlength="3" maxlength="100"
+                     placeholder="أحمد محمد علي">
+              <small class="error" id="fullNameError"></small>
+            </div>
+
+            <div class="field">
+              <label for="studentId">الرقم الجامعي (إلزامي)</label>
+              <input type="text" id="studentId" name="studentId"
+                     required minlength="8" maxlength="8" pattern="[0-9]{8}"
+                     placeholder="20260001" dir="ltr">
+              <small class="error" id="studentIdError"></small>
+            </div>
+
+            <div class="field">
+              <label for="email">البريد الإلكتروني (إلزامي)</label>
+              <input type="email" id="email" name="email"
+                     required maxlength="100"
+                     placeholder="student@example.com" dir="ltr">
+              <small class="error" id="emailError"></small>
+            </div>
+
+            <div class="field">
+              <label for="projectTitle">عنوان المشروع (إلزامي)</label>
+              <input type="text" id="projectTitle" name="projectTitle"
+                     required minlength="5" maxlength="100"
+                     placeholder="نظام إدارة المكتبة">
+              <small class="error" id="projectTitleError"></small>
+            </div>
+
+            <button type="submit" class="btn-primary">تأكيد الحجز</button>
+          </form>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    تطبيق تعليمي. البيانات محفوظة محليًا في هذا المتصفح فقط.
+  </footer>
+
+  <!-- ملف البيانات لازم يجي قبل ملف المنطق -->
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>
